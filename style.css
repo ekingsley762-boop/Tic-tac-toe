@@ -1,0 +1,157 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.gameboard {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 10px;
+  justify-content: center;
+  margin: 25px auto;
+}
+.square {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+
+  font-size: 42px;
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.square:not(.x-mark):not(.o-mark):hover {
+  background-color: #dbeafe;
+  transform: scale(1.03);
+}
+
+.square.x-mark,
+.square.o-mark {
+  cursor: default;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f4f8;
+  text-align: center;
+  padding: 30px;
+}
+
+h1 {
+  color: #1e293b;
+}
+
+#status {
+  font-size: 18px;
+  font-weight: bold;
+  color: #334155;
+  margin: 20px 0;
+}
+#restart {
+  background-color: #2563eb;
+  color: white;
+
+  border: none;
+  border-radius: 10px;
+
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+#restart:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+#restart:active {
+  transform: translateY(0);
+}
+.game-container {
+  max-width: 420px;
+  margin: 30px auto;
+  padding: 30px 20px;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+.x-mark {
+  color: #2563eb;
+}
+
+.o-mark {
+  color: #ea580c;
+}
+.square {
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.square.x-mark:hover,
+.square.o-mark:hover {
+  transform: none;
+}
+
+@keyframes mark-pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.square.winner {
+  background-color: #bbf7d0;
+  border-color: #16a34a;
+  box-shadow: 0 0 12px rgba(22, 163, 74, 0.35);
+}
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+
+  .game-container {
+    width: 100%;
+    max-width: 360px;
+    padding: 25px 10px;
+    box-sizing: border-box;
+  }
+
+  .gameboard {
+    grid-template-columns: repeat(3, 85px);
+    grid-template-rows: repeat(3, 85px);
+    gap: 8px;
+  }
+
+  .square {
+    font-size: 36px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+}
+
+.gameboard.game-over .square {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
